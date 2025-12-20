@@ -24,4 +24,5 @@ set undofile
 set hlsearch
 set ignorecase
 
-set updatetime=300
+set updatetime=100
+set noswapfile
