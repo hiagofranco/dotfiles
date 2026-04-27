@@ -74,6 +74,17 @@ require("lazy").setup({
         'hrsh7th/cmp-path',        -- paths do sistema de arquivos
       },
     },
+    {
+      "nvim-tree/nvim-tree.lua",
+      version = "*",
+      lazy = false,
+      dependencies = {
+        "nvim-tree/nvim-web-devicons",
+      },
+      config = function()
+        require("nvim-tree").setup {}
+      end,
+    },
   },
 })
 
@@ -157,3 +168,7 @@ vim.keymap.set('n', '<leader>ff', builtin.find_files,  { desc = 'Telescope find 
 vim.keymap.set('n', '<leader>fg', builtin.live_grep,   { desc = 'Telescope live grep' })
 vim.keymap.set('n', '<leader>fb', builtin.buffers,     { desc = 'Telescope buffers' })
 vim.keymap.set('n', '<leader>fh', builtin.help_tags,   { desc = 'Telescope help tags' })
+
+vim.keymap.set('n', '<leader>e',  '<cmd>NvimTreeToggle<CR>',   { desc = 'NvimTree toggle' })
+vim.keymap.set('n', '<leader>ef', '<cmd>NvimTreeFindFile<CR>', { desc = 'NvimTree localizar arquivo atual' })
+vim.keymap.set('n', '<leader>ec', '<cmd>NvimTreeCollapse<CR>', { desc = 'NvimTree colapsar tudo' })
